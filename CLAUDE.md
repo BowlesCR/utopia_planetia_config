@@ -25,6 +25,8 @@ On the host, this repo is checked out at `~/printer_data/config` (a real git clo
 
 **Workflow preference:** given the experimental, test-in-prod nature of tuning a physical machine, work on a feature branch and check that branch out on the printer host itself (its config dir is a git checkout of this repo) rather than merging to `master` first. Only merge to `master` once the change has been validated live on the printer.
 
+**Safety note:** always check the printer's current state (e.g. `curl "http://10.10.2.151/printer/objects/query?print_stats=state"`) before deploying a config change or issuing `firmware_restart` — never reload Klipper or push a live config change while a print is in progress.
+
 ## Repo structure
 
 - `printer.cfg` — top-level entry point. Just three `[include]` directives (`mainsail.cfg`, `macros/*.cfg`, `configs/*.cfg`) followed by Klipper's auto-generated `SAVE_CONFIG` block.
